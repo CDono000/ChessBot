@@ -104,6 +104,9 @@ enum {
 
 enum { FALSE, TRUE };
 
+// Castle Permissions represented by 4 bits
+enum { WKCA = 1, WQCA = 2, BKCA = 4, BQCA = 8 };
+
 typedef struct {
   int pieces[BRD_SQ_NUM];
   U64 pawns[3];   // Indexed by colour
@@ -114,6 +117,7 @@ typedef struct {
   int minPce[3];  // Indexed by colour
 
   int side;
+  int castlePerm;
   int enPas;
   int fifty;
 
