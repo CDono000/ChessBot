@@ -1,6 +1,26 @@
 #ifndef DEFS_H
 #define DEFS_H
 
+#include "stdlib.h"
+
+// When uncommented, allows for debugging
+// Comment out for non-testing
+#define DEBUG
+
+#ifndef DEBUG
+#define ASSERT(n)
+#else
+#define ASSERT(n)                                                              \
+  if (!(n)) {                                                                  \
+    printf("%s - FAILED\n", #n);                                               \
+    printf("ON %s ", __DATE__);                                                \
+    printf("AT %s\n", __TIME__);                                               \
+    printf("IN FILE %s ", __FILE__);                                           \
+    printf("AT LINE $d\n", __LINE__);                                          \
+    exit(1);                                                                   \
+  }
+#endif
+
 typedef unsigned long long U64;
 
 #define NAME "ChessBot"
@@ -119,12 +139,13 @@ typedef struct {
 typedef struct {
   // Piece Information
   int pieces[BRD_SQ_NUM];
-  U64 pawns[3];   // Indexed by colour
-  int KingSq[2];  // Indexed by colour
-  int pceNum[13]; // Indexed by piece type
-  int bigPce[3];  // Indexed by colour
-  int majPce[3];  // Indexed by colour
-  int minPce[3];  // Indexed by colour
+  U64 pawns[3];      // Indexed by colour
+  int KingSq[2];     // Indexed by colour
+  int pceNum[13];    // Indexed by piece type
+  int bigPce[3];     // Indexed by colour
+  int majPce[3];     // Indexed by colour
+  int minPce[3];     // Indexed by colour
+  int pList[13][10]; // Indexed by piece type, end of list at NO_SQ
 
   // Game Information
   int side;
@@ -138,4 +159,15 @@ typedef struct {
   U64 posKey;
 } S_BOARD;
 
+/* FUNCTIONS */
+
+// init.c
+extern void AllInit();
+
+/* GLOBALS */
+extern int Sq120ToSq64[BRD_SQ_NUM];
+extern int Sq64ToSq120[64];
+
+/* MACROS */
+#define FR2SQ(f, r) (21 + (f) + ((r) * 10))
 #endif

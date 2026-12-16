@@ -2,6 +2,7 @@
 #include "stdio.h"
 
 int main() {
+  AllInit();
   printf("");
   return 0;
 }
