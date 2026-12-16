@@ -5,6 +5,7 @@ typedef unsigned long long U64;
 
 #define NAME "ChessBot"
 #define BRD_SQ_NUM 120
+#define MAX_GAME_MOVES 2048
 
 enum { EMPTY, wP, wN, wB, wR, wQ, wK, bP, bN, bB, bR, bQ, bK };
 
@@ -108,6 +109,15 @@ enum { FALSE, TRUE };
 enum { WKCA = 1, WQCA = 2, BKCA = 4, BQCA = 8 };
 
 typedef struct {
+  int move;
+  int castlePerm;
+  int enPas;
+  int fifty;
+  U64 posKey;
+} S_UNDO;
+
+typedef struct {
+  // Piece Information
   int pieces[BRD_SQ_NUM];
   U64 pawns[3];   // Indexed by colour
   int KingSq[2];  // Indexed by colour
@@ -116,13 +126,14 @@ typedef struct {
   int majPce[3];  // Indexed by colour
   int minPce[3];  // Indexed by colour
 
+  // Game Information
   int side;
   int castlePerm;
   int enPas;
   int fifty;
-
   int ply;
   int hisPly;
+  S_UNDO history[MAX_GAME_MOVES];
 
   U64 posKey;
 } S_BOARD;
