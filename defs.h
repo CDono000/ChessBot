@@ -7,6 +7,7 @@ typedef unsigned long long U64;
 #define BRD_SQ_NUM 120
 
 enum { EMPTY, wP, wN, wB, wR, wQ, wK, bP, bN, bB, bR, bQ, bK };
+
 enum {
   FILE_A,
   FILE_B,
@@ -18,6 +19,7 @@ enum {
   FILE_H,
   FILE_NONE
 };
+
 enum {
   RANK_1,
   RANK_2,
@@ -29,6 +31,7 @@ enum {
   RANK_8,
   RANK_NONE
 };
+
 enum { WHITE, BLACK, BOTH };
 
 enum {
@@ -100,5 +103,24 @@ enum {
 };
 
 enum { FALSE, TRUE };
+
+typedef struct {
+  int pieces[BRD_SQ_NUM];
+  U64 pawns[3];   // Indexed by colour
+  int KingSq[2];  // Indexed by colour
+  int pceNum[13]; // Indexed by piece type
+  int bigPce[3];  // Indexed by colour
+  int majPce[3];  // Indexed by colour
+  int minPce[3];  // Indexed by colour
+
+  int side;
+  int enPas;
+  int fifty;
+
+  int ply;
+  int hisPly;
+
+  U64 posKey;
+} S_BOARD;
 
 #endif
