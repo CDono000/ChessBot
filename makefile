@@ -1,2 +1,2 @@
 all:
-	gcc main.c init.c -o bot
+	gcc main.c init.c bitboards.c -o bot

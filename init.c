@@ -3,6 +3,17 @@
 int Sq120ToSq64[BRD_SQ_NUM];
 int Sq64ToSq120[64];
 
+U64 SetMask[64];
+U64 ClearMask[64];
+
+void InitBitMasks() {
+  int index;
+  for (index = 0; index < 64; index++) {
+    SetMask[index] = (1ULL << index);
+    ClearMask[index] = ~SetMask[index];
+  }
+}
+
 void InitSq120To64() {
   int index, rank, file, sq, sq64 = 0;
 
@@ -24,4 +35,7 @@ void InitSq120To64() {
   }
 }
 
-void AllInit() { InitSq120To64(); }
+void AllInit() {
+  InitSq120To64();
+  InitBitMasks();
+}
