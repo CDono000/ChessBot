@@ -1,5 +1,6 @@
 #include "defs.h"
 #include "stdio.h"
+#include <stddef.h>
 
 void UpdateListsMaterial(S_BOARD *pos) {
 
@@ -24,6 +25,14 @@ void UpdateListsMaterial(S_BOARD *pos) {
 
       if (piece == wK || piece == bK)
         pos->KingSq[colour] = sq;
+
+      if (piece == wP) {
+        SETBIT(pos->pawns[WHITE], SQ64(sq));
+        SETBIT(pos->pawns[BOTH], SQ64(sq));
+      } else if (piece == bP) {
+        SETBIT(pos->pawns[BLACK], SQ64(sq));
+        SETBIT(pos->pawns[BOTH], SQ64(sq));
+      }
     }
   }
 }
@@ -153,6 +162,8 @@ int ParseFEN(char *fen, S_BOARD *pos) {
 
   pos->posKey = GeneratePosKey(pos);
 
+  UpdateListsMaterial(pos);
+
   return 0;
 }
 
@@ -218,4 +229,77 @@ void PrintBoard(const S_BOARD *pos) {
          pos->castlePerm & WQCA ? 'Q' : '-', pos->castlePerm & BKCA ? 'k' : '-',
          pos->castlePerm & BQCA ? 'q' : '-');
   printf("Position Key: %llX\n", pos->posKey);
+}
+
+int CheckBoard(const S_BOARD *pos) {
+  int t_pceNum[13] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+  int t_bigPce[2] = {0, 0};
+  int t_majPce[2] = {0, 0};
+  int t_minPce[2] = {0, 0};
+  int t_material[3] = {0, 0, 0};
+
+  int t_piece, t_pce_num, sq64, sq120, colour, pcount;
+
+  U64 t_pawns[3] = {0ULL, 0ULL, 0ULL};
+
+  // Checks Piece List
+  for (t_piece = wP; t_piece <= bK; ++t_piece) {
+    for (t_pce_num = 0; t_pce_num < pos->pceNum[t_piece]; ++t_pce_num) {
+      sq120 = pos->pList[t_piece][t_pce_num];
+      ASSERT(pos->pieces[sq120] == t_piece);
+    }
+  }
+
+  for (sq64 = 0; sq64 < 64; ++sq64) {
+    sq120 = SQ120(sq64);
+    t_piece = pos->pieces[sq120];
+    t_pceNum[t_piece]++;
+    colour = PieceCol[t_piece];
+    if (PieceBig[t_piece])
+      t_bigPce[colour]++;
+    if (PieceMaj[t_piece])
+      t_majPce[colour]++;
+    if (PieceMin[t_piece])
+      t_minPce[colour]++;
+    t_material[colour] += PieceVal[t_piece];
+    if (t_piece == wP) {
+      SETBIT(t_pawns[WHITE], sq64);
+      SETBIT(t_pawns[BOTH], sq64);
+    } else if (t_piece == bP) {
+      SETBIT(t_pawns[BLACK], sq64);
+      SETBIT(t_pawns[BOTH], sq64);
+    }
+  }
+
+  for (t_piece = wP; t_piece <= bK; ++t_piece) {
+    ASSERT(t_pceNum[t_piece] == pos->pceNum[t_piece]);
+  }
+
+  for (colour = WHITE; colour <= BOTH; ++colour) {
+    ASSERT(t_pawns[colour] == pos->pawns[colour]);
+  }
+  ASSERT(CNT(t_pawns[WHITE]) == pos->pceNum[wP]);
+  ASSERT(CNT(t_pawns[BLACK]) == pos->pceNum[bP]);
+  ASSERT(CNT(t_pawns[BOTH]) == (pos->pceNum[wP] + pos->pceNum[bP]));
+
+  ASSERT(t_bigPce[WHITE] == pos->bigPce[WHITE] &&
+         t_bigPce[BLACK] == pos->bigPce[BLACK]);
+  ASSERT(t_majPce[WHITE] == pos->majPce[WHITE] &&
+         t_majPce[BLACK] == pos->majPce[BLACK]);
+  ASSERT(t_minPce[WHITE] == pos->minPce[WHITE] &&
+         t_minPce[BLACK] == pos->minPce[BLACK]);
+  ASSERT(t_material[WHITE] == pos->material[WHITE] &&
+         t_material[BLACK] == pos->material[BLACK]);
+
+  ASSERT(pos->side == WHITE || pos->side == BLACK);
+  ASSERT(GeneratePosKey(pos) == pos->posKey);
+
+  ASSERT(pos->enPas == NO_SQ ||
+         (RankBrd[pos->enPas] == RANK_6 && pos->side == WHITE) ||
+         (RankBrd[pos->enPas] == RANK_3 && pos->side == BLACK));
+
+  ASSERT(pos->pieces[pos->KingSq[WHITE]] == wK);
+  ASSERT(pos->pieces[pos->KingSq[BLACK]] == bK);
+
+  return TRUE;
 }
