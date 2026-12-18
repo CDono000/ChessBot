@@ -182,6 +182,9 @@ extern void PrintBoard(const S_BOARD *pos);
 extern void UpdateListsMaterial(S_BOARD *pos);
 extern int CheckBoard(const S_BOARD *pos);
 
+// attack.c
+extern int SqAttacked(const int sq, const int side, const S_BOARD *pos);
+
 /* GLOBALS */
 extern int Sq120ToSq64[BRD_SQ_NUM];
 extern int Sq64ToSq120[64];
@@ -205,6 +208,11 @@ extern int PieceCol[13];
 extern int FilesBrd[BRD_SQ_NUM];
 extern int RankBrd[BRD_SQ_NUM];
 
+extern int PieceKnight[13];
+extern int PieceKing[13];
+extern int PieceRookQueen[13];
+extern int PieceBishopQueen[13];
+
 /* MACROS */
 #define FR2SQ(f, r) (21 + f + (r * 10))
 #define SQ64(sq120) Sq120ToSq64[sq120]
@@ -213,4 +221,8 @@ extern int RankBrd[BRD_SQ_NUM];
 #define CNT(b) CountBits(b)
 #define SETBIT(bb, sq) (bb |= SetMask[sq])
 #define CLRBIT(bb, sq) (bb &= ClearMask[sq])
+#define IsKn(p) (PieceKnight[p])
+#define IsKi(p) (PieceKing[p])
+#define IsRQ(p) (PieceRookQueen[p])
+#define IsBQ(p) (PieceBishopQueen[p])
 #endif
