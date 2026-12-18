@@ -15,6 +15,30 @@ U64 PieceKeys[13][120];
 U64 SideKey;
 U64 CastleKeys[16];
 
+int FilesBrd[BRD_SQ_NUM];
+int RankBrd[BRD_SQ_NUM];
+
+void InitSq120To64() {
+  int index, rank, file, sq, sq64 = 0;
+
+  for (index = 0; index < BRD_SQ_NUM; ++index) {
+    Sq120ToSq64[index] = 64;
+  }
+
+  for (index = 0; index < 64; ++index) {
+    Sq64ToSq120[index] = 120;
+  }
+
+  for (rank = RANK_1; rank < RANK_NONE; ++rank) {
+    for (file = FILE_A; file < FILE_NONE; ++file) {
+      sq = FR2SQ(file, rank);
+      Sq64ToSq120[sq64] = sq;
+      Sq120ToSq64[sq] = sq64;
+      sq64++;
+    }
+  }
+}
+
 void InitBitMasks() {
   int index;
   for (index = 0; index < 64; index++) {
@@ -38,23 +62,18 @@ void InitHashKeys() {
   }
 }
 
-void InitSq120To64() {
-  int index, rank, file, sq, sq64 = 0;
-
+void InitFilesRanksBrd() {
+  int index, file, rank, sq;
   for (index = 0; index < BRD_SQ_NUM; ++index) {
-    Sq120ToSq64[index] = 64;
+    FilesBrd[index] = OFFBOARD;
+    RankBrd[index] = OFFBOARD;
   }
 
-  for (index = 0; index < 64; ++index) {
-    Sq64ToSq120[index] = 120;
-  }
-
-  for (rank = RANK_1; rank < RANK_NONE; ++rank) {
-    for (file = FILE_A; file < FILE_NONE; ++file) {
+  for (rank = RANK_1; rank <= RANK_8; ++rank) {
+    for (file = FILE_A; file <= FILE_H; ++file) {
       sq = FR2SQ(file, rank);
-      Sq64ToSq120[sq64] = sq;
-      Sq120ToSq64[sq] = sq64;
-      sq64++;
+      FilesBrd[sq] = file;
+      RankBrd[sq] = rank;
     }
   }
 }
@@ -63,4 +82,5 @@ void AllInit() {
   InitSq120To64();
   InitBitMasks();
   InitHashKeys();
+  InitFilesRanksBrd();
 }

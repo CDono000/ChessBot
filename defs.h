@@ -201,6 +201,9 @@ extern int PieceMin[13];
 extern int PieceVal[13];
 extern int PieceCol[13];
 
+extern int FilesBrd[BRD_SQ_NUM];
+extern int RankBrd[BRD_SQ_NUM];
+
 /* MACROS */
 #define FR2SQ(f, r) (21 + f + (r * 10))
 #define SQ64(sq120) Sq120ToSq64[sq120]
