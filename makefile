@@ -1,2 +1,2 @@
 all:
-	gcc main.c init.c bitboards.c hashkeys.c -o bot
+	gcc main.c init.c bitboards.c hashkeys.c data.c board.c -o bot

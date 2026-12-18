@@ -16,7 +16,7 @@
     printf("ON %s ", __DATE__);                                                \
     printf("AT %s\n", __TIME__);                                               \
     printf("IN FILE %s ", __FILE__);                                           \
-    printf("AT LINE $d\n", __LINE__);                                          \
+    printf("AT LINE %d\n", __LINE__);                                          \
     exit(1);                                                                   \
   }
 #endif
@@ -176,6 +176,8 @@ extern U64 GeneratePosKey(const S_BOARD *pos);
 
 // board.c
 extern void ResetBoard(S_BOARD *pos);
+extern int ParseFEN(char *fen, S_BOARD *pos);
+extern void PrintBoard(const S_BOARD *pos);
 
 /* GLOBALS */
 extern int Sq120ToSq64[BRD_SQ_NUM];
@@ -185,6 +187,10 @@ extern U64 ClearMask[64];
 extern U64 PieceKeys[13][120];
 extern U64 SideKey;
 extern U64 CastleKeys[16];
+extern char PceChar[13];
+extern char SideChar[3];
+extern char RankChar[8];
+extern char FileChar[8];
 
 /* MACROS */
 #define FR2SQ(f, r) (21 + f + (r * 10))

@@ -3,18 +3,10 @@
 
 int main() {
   AllInit();
-  int index;
 
-  for (index = 0; index < 64; ++index) {
-    printf("Index: %d\n", index);
-    printBitBoard(SetMask[index]);
-    printf("\n");
-  }
+  S_BOARD board[1];
+  ParseFEN(START_FEN, board);
+  PrintBoard(board);
 
-  for (index = 0; index < 64; ++index) {
-    printf("Index: %d\n", index);
-    printBitBoard(ClearMask[index]);
-    printf("\n");
-  }
   return 0;
 }

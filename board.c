@@ -164,3 +164,29 @@ void ResetBoard(S_BOARD *pos) {
 
   pos->posKey = 0ULL;
 }
+
+void PrintBoard(const S_BOARD *pos) {
+  int sq, file, rank, piece;
+
+  printf("\nGAME BOARD:\n\n");
+
+  for (rank = RANK_8; rank >= RANK_1; rank--) {
+    printf("%d  ", rank + 1);
+    for (file = FILE_A; file <= FILE_H; file++) {
+      sq = FR2SQ(file, rank);
+      piece = pos->pieces[sq];
+      printf("%3c", PceChar[piece]);
+    }
+    printf("\n");
+  }
+
+  printf("\n   ");
+  for (file = FILE_A; file <= FILE_H; file++) {
+    printf("%3c", 'a' + file);
+  }
+  printf("\nSide:%c\nenPass:%d\n", SideChar[pos->side], pos->enPas);
+  printf("Castle Permissions: %c%c%c%c\n", pos->castlePerm & WKCA ? 'K' : '-',
+         pos->castlePerm & WQCA ? 'Q' : '-', pos->castlePerm & BKCA ? 'k' : '-',
+         pos->castlePerm & BQCA ? 'q' : '-');
+  printf("Position Key: %llX\n", pos->posKey);
+}
