@@ -120,7 +120,8 @@ enum {
   F8,
   G8,
   H8,
-  NO_SQ
+  NO_SQ,
+  OFFBOARD
 };
 
 enum { FALSE, TRUE };
@@ -169,6 +170,12 @@ extern int PopBit(U64 *bb);
 extern int CountBits(U64 b);
 extern void printBitBoard(U64 bb);
 
+// hashkeys.c
+extern U64 GeneratePosKey(const S_BOARD *pos);
+
+// board.c
+extern void ResetBoard(S_BOARD *pos);
+
 /* GLOBALS */
 extern int Sq120ToSq64[BRD_SQ_NUM];
 extern int Sq64ToSq120[64];
@@ -181,6 +188,7 @@ extern U64 CastleKeys[16];
 /* MACROS */
 #define FR2SQ(f, r) (21 + f + (r * 10))
 #define SQ64(sq120) Sq120ToSq64[sq120]
+#define SQ120(sq64) Sq64ToSq120[sq64]
 #define POP(b) PopBit(b)
 #define CNT(b) CountBits(b)
 #define SETBIT(bb, sq) (bb &= SetMask[sq])
