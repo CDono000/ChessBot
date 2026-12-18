@@ -132,6 +132,11 @@ enum { WKCA = 1, WQCA = 2, BKCA = 4, BQCA = 8 };
 
 typedef struct {
   int move;
+  int score;
+} S_MOVE;
+
+typedef struct {
+  int move;
   int castlePerm;
   int enPas;
   int fifty;
@@ -185,6 +190,10 @@ extern int CheckBoard(const S_BOARD *pos);
 // attack.c
 extern int SqAttacked(const int sq, const int side, const S_BOARD *pos);
 
+// io.c
+extern char *PrSq(const int sq);
+extern char *PrMove(const int move);
+
 /* GLOBALS */
 extern int Sq120ToSq64[BRD_SQ_NUM];
 extern int Sq64ToSq120[64];
@@ -217,12 +226,25 @@ extern int PieceBishopQueen[13];
 #define FR2SQ(f, r) (21 + f + (r * 10))
 #define SQ64(sq120) Sq120ToSq64[sq120]
 #define SQ120(sq64) Sq64ToSq120[sq64]
+
 #define POP(b) PopBit(b)
 #define CNT(b) CountBits(b)
 #define SETBIT(bb, sq) (bb |= SetMask[sq])
 #define CLRBIT(bb, sq) (bb &= ClearMask[sq])
+
 #define IsKn(p) (PieceKnight[p])
 #define IsKi(p) (PieceKing[p])
 #define IsRQ(p) (PieceRookQueen[p])
 #define IsBQ(p) (PieceBishopQueen[p])
+
+#define FROM(m) (m & 0x7f)
+#define TO(m) ((m >> 7) & 0x7f)
+#define CAPTURED(m) ((m >> 14) & 0xf)
+#define PROMOTED(m) ((m >> 20) & 0xf)
+#define MFLAGEP 0x40000
+#define MFLAGPS 0x80000
+#define MFLAGCA 0x1000000
+#define MFLAGCAP 0x7C000
+#define MFLAGPRO 0xf00000
+
 #endif

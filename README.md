@@ -14,6 +14,20 @@ This file will contain all the macros, definitions and other content to be used 
 #### ASSERT
 This function is used during testing to verify the data we are using is what we expected 
 
+#### S_MOVE
+This will store the move, which will be encoded in binary, and the score for the move
+
+The move will be stored in a 25 bit number as follows
+k | p p p p | s e c c | c c t t | t t t t | t f f f | f f f f
+Where:
+  k - Castle flag
+  p - Promotion type
+  s - Pawn start
+  e - En Passant
+  c - capture
+  t - Square the piece is moving to
+  f - Square the piece is moving from
+
 #### S_UNDO
 Stores key information for a previous state of the game, so we can check for repetitions as well as restore a previous point in play
 
