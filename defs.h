@@ -144,9 +144,10 @@ typedef struct {
   U64 pawns[3];      // Indexed by colour
   int KingSq[2];     // Indexed by colour
   int pceNum[13];    // Indexed by piece type
-  int bigPce[3];     // Indexed by colour
-  int majPce[3];     // Indexed by colour
-  int minPce[3];     // Indexed by colour
+  int bigPce[2];     // Indexed by colour
+  int majPce[2];     // Indexed by colour
+  int minPce[2];     // Indexed by colour
+  int material[2];   // Indexed by colour
   int pList[13][10]; // Indexed by piece type, end of list at NO_SQ
 
   // Game Information
@@ -178,19 +179,27 @@ extern U64 GeneratePosKey(const S_BOARD *pos);
 extern void ResetBoard(S_BOARD *pos);
 extern int ParseFEN(char *fen, S_BOARD *pos);
 extern void PrintBoard(const S_BOARD *pos);
+extern void UpdateListsMaterial(S_BOARD *pos);
 
 /* GLOBALS */
 extern int Sq120ToSq64[BRD_SQ_NUM];
 extern int Sq64ToSq120[64];
+
 extern U64 SetMask[64];
 extern U64 ClearMask[64];
+
 extern U64 PieceKeys[13][120];
 extern U64 SideKey;
 extern U64 CastleKeys[16];
+
 extern char PceChar[13];
 extern char SideChar[3];
-extern char RankChar[8];
-extern char FileChar[8];
+
+extern int PieceBig[13];
+extern int PieceMaj[13];
+extern int PieceMin[13];
+extern int PieceVal[13];
+extern int PieceCol[13];
 
 /* MACROS */
 #define FR2SQ(f, r) (21 + f + (r * 10))

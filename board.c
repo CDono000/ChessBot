@@ -1,6 +1,33 @@
 #include "defs.h"
 #include "stdio.h"
 
+void UpdateListsMaterial(S_BOARD *pos) {
+
+  int piece, sq, index, colour;
+
+  for (index = 0; index < BRD_SQ_NUM; ++index) {
+    sq = index;
+    piece = pos->pieces[index];
+    if (piece != OFFBOARD && piece != EMPTY) {
+      colour = PieceCol[piece];
+      if (PieceBig[piece])
+        pos->bigPce[colour]++;
+      if (PieceMaj[piece])
+        pos->majPce[colour]++;
+      if (PieceMin[piece])
+        pos->minPce[colour]++;
+
+      pos->material[colour] += PieceVal[piece];
+
+      pos->pList[piece][pos->pceNum[piece]] = sq;
+      pos->pceNum[piece]++;
+
+      if (piece == wK || piece == bK)
+        pos->KingSq[colour] = sq;
+    }
+  }
+}
+
 int ParseFEN(char *fen, S_BOARD *pos) {
   ASSERT(fen != NULL);
   ASSERT(pos != NULL);
