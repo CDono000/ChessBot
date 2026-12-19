@@ -1,4 +1,5 @@
 #include "defs.h"
+#include "stdio.h"
 
 const int KnDir[8] = {-21, -19, -12, -8, 8, 12, 19, 21};
 const int RkDir[4] = {-10, -1, 1, 10};
@@ -7,6 +8,10 @@ const int KiDir[8] = {-11, -10, -9, -1, 1, 9, 10, 11};
 
 // side is the attacking side
 int SqAttacked(const int sq, const int side, const S_BOARD *pos) {
+
+  ASSERT(SqOnBoard(sq));
+  ASSERT(SideValid(side));
+  ASSERT(CheckBoard(pos));
 
   int pce, index, t_sq, dir;
 

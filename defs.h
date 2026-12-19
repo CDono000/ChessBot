@@ -25,7 +25,10 @@ typedef unsigned long long U64;
 
 #define NAME "ChessBot"
 #define BRD_SQ_NUM 120
+
 #define MAX_GAME_MOVES 2048
+#define MAX_POSITION_MOVES 256
+
 #define START_FEN "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
 
 enum { EMPTY, wP, wN, wB, wR, wQ, wK, bP, bN, bB, bR, bQ, bK };
@@ -136,6 +139,11 @@ typedef struct {
 } S_MOVE;
 
 typedef struct {
+  S_MOVE moves[MAX_POSITION_MOVES];
+  int moveCount;
+} S_MOVELIST;
+
+typedef struct {
   int move;
   int castlePerm;
   int enPas;
@@ -193,21 +201,30 @@ extern int SqAttacked(const int sq, const int side, const S_BOARD *pos);
 // io.c
 extern char *PrSq(const int sq);
 extern char *PrMove(const int move);
+extern void PrintMoveList(const S_MOVELIST *list);
+
+// movegen.c
+extern void GenerateAllMoves(const S_BOARD *pos, S_MOVELIST *list);
 
 /* GLOBALS */
+// Board Representation
 extern int Sq120ToSq64[BRD_SQ_NUM];
 extern int Sq64ToSq120[64];
 
+// Binary Logic
 extern U64 SetMask[64];
 extern U64 ClearMask[64];
 
+// Hashkeys
 extern U64 PieceKeys[13][120];
 extern U64 SideKey;
 extern U64 CastleKeys[16];
 
+// Characters
 extern char PceChar[13];
 extern char SideChar[3];
 
+// Boolean checks and quick lookups
 extern int PieceBig[13];
 extern int PieceMaj[13];
 extern int PieceMin[13];
@@ -223,20 +240,24 @@ extern int PieceRookQueen[13];
 extern int PieceBishopQueen[13];
 
 /* MACROS */
+// Board Logic
 #define FR2SQ(f, r) (21 + f + (r * 10))
 #define SQ64(sq120) Sq120ToSq64[sq120]
 #define SQ120(sq64) Sq64ToSq120[sq64]
 
+// Binary Logic
 #define POP(b) PopBit(b)
 #define CNT(b) CountBits(b)
 #define SETBIT(bb, sq) (bb |= SetMask[sq])
 #define CLRBIT(bb, sq) (bb &= ClearMask[sq])
 
+// Quick lookups
 #define IsKn(p) (PieceKnight[p])
 #define IsKi(p) (PieceKing[p])
 #define IsRQ(p) (PieceRookQueen[p])
 #define IsBQ(p) (PieceBishopQueen[p])
 
+// Movement logic
 #define FROM(m) (m & 0x7f)
 #define TO(m) ((m >> 7) & 0x7f)
 #define CAPTURED(m) ((m >> 14) & 0xf)
@@ -246,5 +267,12 @@ extern int PieceBishopQueen[13];
 #define MFLAGCA 0x1000000
 #define MFLAGCAP 0x7C000
 #define MFLAGPRO 0xf00000
+
+// Quick Validations
+#define SqOnBoard(sq) (!(FilesBrd[sq] == OFFBOARD))
+#define SideValid(side) (side == WHITE || side == BLACK)
+#define FileRankValid(fr) (fr >= 0 && fr <= 7)
+#define PieceValidEmpty(pce) (pce >= EMPTY && pce <= bK)
+#define PieceValid(pce) (pce >= wP && pce <= bK)
 
 #endif

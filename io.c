@@ -17,8 +17,8 @@ char *PrMove(const int move) {
   static char MvStr[6];
 
   int ff = FilesBrd[FROM(move)];
-  int rf = RankBrd[TO(move)];
-  int ft = FilesBrd[FROM(move)];
+  int rf = RankBrd[FROM(move)];
+  int ft = FilesBrd[TO(move)];
   int rt = RankBrd[TO(move)];
 
   int promoted = PROMOTED(move);
@@ -37,4 +37,15 @@ char *PrMove(const int move) {
   }
 
   return MvStr;
+}
+
+void PrintMoveList(const S_MOVELIST *list) {
+  int index, score, move;
+  printf("Move List (%d):\n", list->moveCount);
+  for (index = 0; index < list->moveCount; ++index) {
+    move = list->moves[index].move;
+    score = list->moves[index].score;
+    printf("Move %d: %s (Score: %d)\n", (index + 1), PrMove(move), score);
+  }
+  printf("\n");
 }

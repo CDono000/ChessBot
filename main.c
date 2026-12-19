@@ -8,14 +8,16 @@ int main() {
   ParseFEN(START_FEN, board);
   PrintBoard(board);
 
-  printf("\nWhite Pawns (%llX): \n", board->pawns[WHITE]);
-  printBitBoard(board->pawns[WHITE]);
-  printf("\nBlack Pawns (%llX): \n", board->pawns[BLACK]);
-  printBitBoard(board->pawns[BLACK]);
-  printf("\nBoth Pawns (%llX): \n", board->pawns[BOTH]);
-  printBitBoard(board->pawns[BOTH]);
+  S_MOVELIST list[1];
 
-  ASSERT(CheckBoard(board));
+  GenerateAllMoves(board, list);
+  PrintMoveList(list);
+
+  board[0].side = BLACK;
+
+  list[0].moveCount = 0;
+  GenerateAllMoves(board, list);
+  PrintMoveList(list);
 
   return 0;
 }
