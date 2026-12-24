@@ -166,6 +166,30 @@ void GenerateAllMoves(const S_BOARD *pos, S_MOVELIST *list) {
   while (pce != 0) {
     ASSERT(PieceValid(pce));
 
+    for (pieceNum = 0; pieceNum < pos->pceNum[pce]; ++pieceNum) {
+      sq = pos->pList[pce][pieceNum];
+      ASSERT(SqOnBoard(sq));
+
+      for (index = 0; index < NumDir[pce]; ++index){
+        dir = PceDir[pce][index];
+        t_sq = sq + dir;
+
+        while (SqOnBoard(t_sq)){
+
+          if (pos->pieces[t_sq] != EMPTY){
+            if (PieceCol[pos->pieces[t_sq]] == (side ^ 1)){
+              AddCaptureMove(pos, MOVE(sq, t_sq, (pos->pieces[t_sq]), EMPTY, MFLAGCAP), list);
+            }
+            break;
+          }
+
+          AddQuietMove(pos, MOVE(sq, t_sq, EMPTY, EMPTY, EMPTY), list);
+          t_sq += dir;
+        }
+      }
+
+    }
+
     pce = LoopSlidePiece[pceIndex++];
   }
 
@@ -179,6 +203,22 @@ void GenerateAllMoves(const S_BOARD *pos, S_MOVELIST *list) {
     for (pieceNum = 0; pieceNum < pos->pceNum[pce]; ++pieceNum) {
       sq = pos->pList[pce][pieceNum];
       ASSERT(SqOnBoard(sq));
+
+      for (index = 0; index < NumDir[pce]; ++index){
+        t_sq = sq + PceDir[pce][index];
+
+        if (!(SqOnBoard(t_sq))){ continue; }
+
+        if (pos->pieces[t_sq] != EMPTY){
+          if (PieceCol[pos->pieces[t_sq]] == (side ^ 1)){
+            AddCaptureMove(pos, MOVE(sq, t_sq, (pos->pieces[t_sq]), EMPTY, MFLAGCAP), list);
+          }
+          continue;
+        }
+
+        AddQuietMove(pos, MOVE(sq, t_sq, EMPTY, EMPTY, EMPTY), list);
+      }
+
     }
 
     pce = LoopNonSlidePiece[pceIndex++];
