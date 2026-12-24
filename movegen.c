@@ -66,7 +66,7 @@ void AddWhitePawnMove(const S_BOARD *pos, const int from, const int to,
   ASSERT(SqOnBoard(from));
   ASSERT(SqOnBoard(to));
   if (RankBrd[from] == RANK_7) {
-    AddCaptureMove(pos, MOVE(from, to, EMPTY, wQ, 0), list);
+    AddQuietMove(pos, MOVE(from, to, EMPTY, wQ, 0), list);
     AddCaptureMove(pos, MOVE(from, to, EMPTY, wR, 0), list);
     AddCaptureMove(pos, MOVE(from, to, EMPTY, wB, 0), list);
     AddCaptureMove(pos, MOVE(from, to, EMPTY, wN, 0), list);
@@ -127,13 +127,30 @@ void GenerateAllMoves(const S_BOARD *pos, S_MOVELIST *list) {
       if (SqOnBoard(sq + 11) && PieceCol[pos->pieces[sq + 11]] == BLACK) {
         AddWhitePawnCaptureMove(pos, sq, sq + 11, pos->pieces[sq + 11], list);
       }
-      if (sq + 9 == pos->enPas) {
+      if (pos->enPas != NO_SQ && sq + 9 == pos->enPas) {
         AddCaptureMove(pos, MOVE(sq, (sq + 9), EMPTY, EMPTY, MFLAGEP), list);
       }
-      if (sq + 11 == pos->enPas) {
+      if (pos->enPas != NO_SQ && sq + 11 == pos->enPas) {
         AddCaptureMove(pos, MOVE(sq, (sq + 11), EMPTY, EMPTY, MFLAGEP), list);
       }
     }
+
+    if (pos->castlePerm & WKCA){
+      if (pos->pieces[F1] == EMPTY && pos->pieces[G1] == EMPTY){
+        if (!SqAttacked(E1, BLACK, pos) && !SqAttacked(F1, BLACK, pos) && !SqAttacked(G1, BLACK, pos)){
+          AddQuietMove(pos, MOVE(E1, G1, EMPTY, EMPTY, MFLAGCA), list);
+        }
+      }
+    }
+
+    if (pos->castlePerm & WQCA){
+      if (pos->pieces[D1] == EMPTY && pos->pieces[C1] == EMPTY && pos->pieces[B1] == EMPTY){
+        if (!SqAttacked(E1, BLACK, pos) && !SqAttacked(D1, BLACK, pos) && !SqAttacked(C1, BLACK, pos)){
+          AddQuietMove(pos, MOVE(E1, C1, EMPTY, EMPTY, MFLAGCA), list);
+        }
+      }
+    }
+
   } else {
     for (pieceNum = 0; pieceNum < pos->pceNum[bP]; ++pieceNum) {
       sq = pos->pList[bP][pieceNum];
@@ -150,13 +167,30 @@ void GenerateAllMoves(const S_BOARD *pos, S_MOVELIST *list) {
       if (SqOnBoard(sq - 11) && PieceCol[pos->pieces[sq - 11]] == WHITE) {
         AddBlackPawnCaptureMove(pos, sq, sq - 11, pos->pieces[sq - 11], list);
       }
-      if (sq - 9 == pos->enPas) {
+      if (pos->enPas != NO_SQ && sq - 9 == pos->enPas) {
         AddCaptureMove(pos, MOVE(sq, (sq - 9), EMPTY, EMPTY, MFLAGEP), list);
       }
-      if (sq - 11 == pos->enPas) {
+      if (pos->enPas != NO_SQ && sq - 11 == pos->enPas) {
         AddCaptureMove(pos, MOVE(sq, (sq - 11), EMPTY, EMPTY, MFLAGEP), list);
       }
     }
+
+    if (pos->castlePerm & BKCA){
+      if (pos->pieces[F8] == EMPTY && pos->pieces[G8] == EMPTY){
+        if (!SqAttacked(E8, WHITE, pos) && !SqAttacked(F8, WHITE, pos) && !SqAttacked(G8, WHITE, pos)){
+          AddQuietMove(pos, MOVE(E8, G8, EMPTY, EMPTY, MFLAGCA), list);
+        }
+      }
+    }
+
+    if (pos->castlePerm & BQCA){
+      if (pos->pieces[D8] == EMPTY && pos->pieces[C8] == EMPTY && pos->pieces[B8] == EMPTY){
+        if (!SqAttacked(E8, WHITE, pos) && !SqAttacked(D8, WHITE, pos) && !SqAttacked(C8, WHITE, pos)){
+          AddQuietMove(pos, MOVE(E8, C8, EMPTY, EMPTY, MFLAGCA), list);
+        }
+      }
+    }
+
   }
 
   // Sliding Pieces
@@ -178,7 +212,7 @@ void GenerateAllMoves(const S_BOARD *pos, S_MOVELIST *list) {
 
           if (pos->pieces[t_sq] != EMPTY){
             if (PieceCol[pos->pieces[t_sq]] == (side ^ 1)){
-              AddCaptureMove(pos, MOVE(sq, t_sq, (pos->pieces[t_sq]), EMPTY, MFLAGCAP), list);
+              AddCaptureMove(pos, MOVE(sq, t_sq, (pos->pieces[t_sq]), EMPTY, 0), list);
             }
             break;
           }
@@ -211,7 +245,7 @@ void GenerateAllMoves(const S_BOARD *pos, S_MOVELIST *list) {
 
         if (pos->pieces[t_sq] != EMPTY){
           if (PieceCol[pos->pieces[t_sq]] == (side ^ 1)){
-            AddCaptureMove(pos, MOVE(sq, t_sq, (pos->pieces[t_sq]), EMPTY, MFLAGCAP), list);
+            AddCaptureMove(pos, MOVE(sq, t_sq, (pos->pieces[t_sq]), EMPTY, 0), list);
           }
           continue;
         }

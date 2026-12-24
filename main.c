@@ -1,11 +1,13 @@
 #include "defs.h"
 #include "stdio.h"
 
+#define TEST_FEN "rnbqkbnr/8/8/8/8/8/8/RNBQKBNR w KQkq - 0 1"
+
 int main() {
   AllInit();
 
   S_BOARD board[1];
-  ParseFEN(START_FEN, board);
+  ParseFEN(TEST_FEN, board);
   PrintBoard(board);
 
   S_MOVELIST list[1];
