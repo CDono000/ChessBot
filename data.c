@@ -22,3 +22,6 @@ int PieceRookQueen[13] = {FALSE, FALSE, FALSE, FALSE, TRUE, TRUE, FALSE,
                           FALSE, FALSE, FALSE, TRUE,  TRUE, FALSE};
 int PieceBishopQueen[13] = {FALSE, FALSE, FALSE, TRUE,  FALSE, TRUE, FALSE,
                             FALSE, FALSE, TRUE,  FALSE, TRUE,  FALSE};
+
+int PieceSlides[13] = {FALSE, FALSE, FALSE, TRUE, TRUE, TRUE, FALSE,
+                       FALSE, FALSE, TRUE,  TRUE, TRUE, FALSE};

@@ -4,6 +4,29 @@
 #define MOVE(from, to, cap, prom, flag)                                        \
   ((from) | (to << 7) | (cap << 14) | (prom << 20) | flag)
 
+int LoopSlideIndex[2] = {0, 4};
+int LoopSlidePiece[8] = {wB, wR, wQ, 0, bB, bR, bQ, 0};
+
+int LoopNonSlideIndex[2] = {0, 3};
+int LoopNonSlidePiece[6] = {wN, wK, 0, bN, bK, 0};
+
+int PceDir[13][8] = {
+    {0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0},
+    {-21, -19, -12, -8, 8, 12, 19, 21},
+    {-11, -9, 9, 11, 0, 0, 0, 0},
+    {-10, -1, 1, 10, 0, 0, 0, 0},
+    {-11, -10, -9, -1, 1, 9, 10, 11},
+    {-11, -10, -9, -1, 1, 9, 10, 11},
+    {0, 0, 0, 0, 0, 0, 0, 0},
+    {-21, -19, -12, -8, 8, 12, 19, 21},
+    {-11, -9, 9, 11, 0, 0, 0, 0},
+    {-10, -1, 1, 10, 0, 0, 0, 0},
+    {-11, -10, -9, -1, 1, 9, 10, 11},
+    {-11, -10, -9, -1, 1, 9, 10, 11}};
+
+int NumDir[13] = {0, 0, 8, 4, 4, 8, 8, 0, 8, 4, 4, 8, 8};
+
 void AddQuietMove(const S_BOARD *pos, int move, S_MOVELIST *list) {
   list->moves[list->moveCount].move = move;
   list->moves[list->moveCount].score = 0;
@@ -24,6 +47,10 @@ void AddEnPassantMove(const S_BOARD *pos, int move, S_MOVELIST *list) {
 
 void AddWhitePawnCaptureMove(const S_BOARD *pos, const int from, const int to,
                              const int cap, S_MOVELIST *list) {
+  ASSERT(PieceValid(cap));
+  ASSERT(SqOnBoard(from));
+  ASSERT(SqOnBoard(to));
+
   if (RankBrd[from] == RANK_7) {
     AddCaptureMove(pos, MOVE(from, to, cap, wQ, 0), list);
     AddCaptureMove(pos, MOVE(from, to, cap, wR, 0), list);
@@ -36,6 +63,8 @@ void AddWhitePawnCaptureMove(const S_BOARD *pos, const int from, const int to,
 
 void AddWhitePawnMove(const S_BOARD *pos, const int from, const int to,
                       S_MOVELIST *list) {
+  ASSERT(SqOnBoard(from));
+  ASSERT(SqOnBoard(to));
   if (RankBrd[from] == RANK_7) {
     AddCaptureMove(pos, MOVE(from, to, EMPTY, wQ, 0), list);
     AddCaptureMove(pos, MOVE(from, to, EMPTY, wR, 0), list);
@@ -48,6 +77,9 @@ void AddWhitePawnMove(const S_BOARD *pos, const int from, const int to,
 
 void AddBlackPawnCaptureMove(const S_BOARD *pos, const int from, const int to,
                              const int cap, S_MOVELIST *list) {
+  ASSERT(PieceValid(cap));
+  ASSERT(SqOnBoard(from));
+  ASSERT(SqOnBoard(to));
   if (RankBrd[from] == RANK_2) {
     AddCaptureMove(pos, MOVE(from, to, cap, bQ, 0), list);
     AddCaptureMove(pos, MOVE(from, to, cap, bR, 0), list);
@@ -60,6 +92,8 @@ void AddBlackPawnCaptureMove(const S_BOARD *pos, const int from, const int to,
 
 void AddBlackPawnMove(const S_BOARD *pos, const int from, const int to,
                       S_MOVELIST *list) {
+  ASSERT(SqOnBoard(from));
+  ASSERT(SqOnBoard(to));
   if (RankBrd[from] == RANK_2) {
     AddCaptureMove(pos, MOVE(from, to, EMPTY, bQ, 0), list);
     AddCaptureMove(pos, MOVE(from, to, EMPTY, bR, 0), list);
@@ -73,9 +107,10 @@ void AddBlackPawnMove(const S_BOARD *pos, const int from, const int to,
 void GenerateAllMoves(const S_BOARD *pos, S_MOVELIST *list) {
   ASSERT(CheckBoard(pos));
   list->moveCount = 0;
-  int pce, sq, t_sq, pieceNum;
+  int pce, sq, t_sq, pieceNum, dir, index, pceIndex;
   int side = pos->side;
 
+  // Pawns
   if (side == WHITE) {
     for (pieceNum = 0; pieceNum < pos->pceNum[wP]; ++pieceNum) {
       sq = pos->pList[wP][pieceNum];
@@ -122,5 +157,30 @@ void GenerateAllMoves(const S_BOARD *pos, S_MOVELIST *list) {
         AddCaptureMove(pos, MOVE(sq, (sq - 11), EMPTY, EMPTY, MFLAGEP), list);
       }
     }
+  }
+
+  // Sliding Pieces
+  pceIndex = LoopSlideIndex[side];
+  pce = LoopSlidePiece[pceIndex++];
+
+  while (pce != 0) {
+    ASSERT(PieceValid(pce));
+
+    pce = LoopSlidePiece[pceIndex++];
+  }
+
+  // Non-Sliding Pieces
+  pceIndex = LoopNonSlideIndex[side];
+  pce = LoopNonSlidePiece[pceIndex++];
+
+  while (pce != 0) {
+    ASSERT(PieceValid(pce));
+
+    for (pieceNum = 0; pieceNum < pos->pceNum[pce]; ++pieceNum) {
+      sq = pos->pList[pce][pieceNum];
+      ASSERT(SqOnBoard(sq));
+    }
+
+    pce = LoopNonSlidePiece[pceIndex++];
   }
 }

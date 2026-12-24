@@ -14,6 +14,7 @@ int main() {
   PrintMoveList(list);
 
   board[0].side = BLACK;
+  board[0].posKey ^= SideKey;
 
   list[0].moveCount = 0;
   GenerateAllMoves(board, list);
