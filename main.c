@@ -7,7 +7,7 @@ int main() {
   AllInit();
 
   S_BOARD board[1];
-  ParseFEN(TEST_FEN, board);
+  ParseFEN(START_FEN, board);
   PrintBoard(board);
 
   S_MOVELIST list[1];
@@ -15,12 +15,18 @@ int main() {
   GenerateAllMoves(board, list);
   PrintMoveList(list);
 
-  board[0].side = BLACK;
-  board[0].posKey ^= SideKey;
+  int move, moveNum;
+  for (moveNum = 0; moveNum < list->moveCount; ++moveNum){
+    move = list->moves[moveNum].move;
+    if (!MakeMove(board, move)){
+      continue;
+    }
 
-  list[0].moveCount = 0;
-  GenerateAllMoves(board, list);
-  PrintMoveList(list);
+    printf("MADE %s:\n", PrMove(move));
+    PrintBoard(board);
+    TakeMove(board);
+    getchar();
+  }
 
   return 0;
 }

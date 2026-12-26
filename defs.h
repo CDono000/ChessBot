@@ -152,6 +152,9 @@ extern void GenerateAllMoves(const S_BOARD *pos, S_MOVELIST *list);
 extern int MakeMove(S_BOARD *pos, int move);
 extern void TakeMove(S_BOARD *pos);
 
+// perft.c
+extern void RunPerftTest(); 
+
 /* GLOBALS */
 // Board Representation
 extern int Sq120ToSq64[BRD_SQ_NUM];
