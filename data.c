@@ -14,6 +14,8 @@ int PieceVal[13] = {0,   100, 325, 325, 550,  1000, 5000,
 int PieceCol[13] = {BOTH,  WHITE, WHITE, WHITE, WHITE, WHITE, WHITE,
                     BLACK, BLACK, BLACK, BLACK, BLACK, BLACK};
 
+int PiecePawn[13] = {FALSE, TRUE, FALSE,  FALSE, FALSE, FALSE, FALSE,
+                       TRUE, FALSE,  FALSE, FALSE, FALSE, FALSE};
 int PieceKnight[13] = {FALSE, FALSE, TRUE,  FALSE, FALSE, FALSE, FALSE,
                        FALSE, TRUE,  FALSE, FALSE, FALSE, FALSE};
 int PieceKing[13] = {FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, TRUE,

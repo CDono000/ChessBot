@@ -148,6 +148,10 @@ extern void PrintMoveList(const S_MOVELIST *list);
 // movegen.c
 extern void GenerateAllMoves(const S_BOARD *pos, S_MOVELIST *list);
 
+// makemove.c
+extern int MakeMove(S_BOARD *pos, int move);
+extern void TakeMove(S_BOARD *pos);
+
 /* GLOBALS */
 // Board Representation
 extern int Sq120ToSq64[BRD_SQ_NUM];
@@ -176,6 +180,7 @@ extern int PieceCol[13];
 extern int FilesBrd[BRD_SQ_NUM];
 extern int RankBrd[BRD_SQ_NUM];
 
+extern int PiecePawn[13];
 extern int PieceKnight[13];
 extern int PieceKing[13];
 extern int PieceRookQueen[13];
@@ -190,8 +195,8 @@ extern int PieceBishopQueen[13];
 // Binary Logic
 #define POP(b) PopBit(b)
 #define CNT(b) CountBits(b)
-#define SETBIT(bb, sq) (bb |= SetMask[sq])
-#define CLRBIT(bb, sq) (bb &= ClearMask[sq])
+#define SETBIT(bb, sq) ((bb) |= SetMask[(sq)])
+#define CLRBIT(bb, sq) ((bb) &= ClearMask[(sq)])
 
 // Quick lookups
 #define IsKn(p) (PieceKnight[p])

@@ -4,13 +4,13 @@
 #define MOVE(from, to, cap, prom, flag)                                        \
   ((from) | (to << 7) | (cap << 14) | (prom << 20) | flag)
 
-int LoopSlideIndex[2] = {0, 4};
-int LoopSlidePiece[8] = {wB, wR, wQ, 0, bB, bR, bQ, 0};
+const int LoopSlideIndex[2] = {0, 4};
+const int LoopSlidePiece[8] = {wB, wR, wQ, 0, bB, bR, bQ, 0};
 
-int LoopNonSlideIndex[2] = {0, 3};
-int LoopNonSlidePiece[6] = {wN, wK, 0, bN, bK, 0};
+const int LoopNonSlideIndex[2] = {0, 3};
+const int LoopNonSlidePiece[6] = {wN, wK, 0, bN, bK, 0};
 
-int PceDir[13][8] = {
+const int PceDir[13][8] = {
     {0, 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 0, 0, 0, 0, 0, 0},
     {-21, -19, -12, -8, 8, 12, 19, 21},
@@ -25,27 +25,27 @@ int PceDir[13][8] = {
     {-11, -10, -9, -1, 1, 9, 10, 11},
     {-11, -10, -9, -1, 1, 9, 10, 11}};
 
-int NumDir[13] = {0, 0, 8, 4, 4, 8, 8, 0, 8, 4, 4, 8, 8};
+const int NumDir[13] = {0, 0, 8, 4, 4, 8, 8, 0, 8, 4, 4, 8, 8};
 
-void AddQuietMove(const S_BOARD *pos, int move, S_MOVELIST *list) {
+static void AddQuietMove(const S_BOARD *pos, int move, S_MOVELIST *list) {
   list->moves[list->moveCount].move = move;
   list->moves[list->moveCount].score = 0;
   list->moveCount++;
 }
 
-void AddCaptureMove(const S_BOARD *pos, int move, S_MOVELIST *list) {
+static void AddCaptureMove(const S_BOARD *pos, int move, S_MOVELIST *list) {
   list->moves[list->moveCount].move = move;
   list->moves[list->moveCount].score = 0;
   list->moveCount++;
 }
 
-void AddEnPassantMove(const S_BOARD *pos, int move, S_MOVELIST *list) {
+static void AddEnPassantMove(const S_BOARD *pos, int move, S_MOVELIST *list) {
   list->moves[list->moveCount].move = move;
   list->moves[list->moveCount].score = 0;
   list->moveCount++;
 }
 
-void AddWhitePawnCaptureMove(const S_BOARD *pos, const int from, const int to,
+static void AddWhitePawnCaptureMove(const S_BOARD *pos, const int from, const int to,
                              const int cap, S_MOVELIST *list) {
   ASSERT(PieceValid(cap));
   ASSERT(SqOnBoard(from));
@@ -61,7 +61,7 @@ void AddWhitePawnCaptureMove(const S_BOARD *pos, const int from, const int to,
   }
 }
 
-void AddWhitePawnMove(const S_BOARD *pos, const int from, const int to,
+static void AddWhitePawnMove(const S_BOARD *pos, const int from, const int to,
                       S_MOVELIST *list) {
   ASSERT(SqOnBoard(from));
   ASSERT(SqOnBoard(to));
@@ -75,7 +75,7 @@ void AddWhitePawnMove(const S_BOARD *pos, const int from, const int to,
   }
 }
 
-void AddBlackPawnCaptureMove(const S_BOARD *pos, const int from, const int to,
+static void AddBlackPawnCaptureMove(const S_BOARD *pos, const int from, const int to,
                              const int cap, S_MOVELIST *list) {
   ASSERT(PieceValid(cap));
   ASSERT(SqOnBoard(from));
@@ -90,7 +90,7 @@ void AddBlackPawnCaptureMove(const S_BOARD *pos, const int from, const int to,
   }
 }
 
-void AddBlackPawnMove(const S_BOARD *pos, const int from, const int to,
+static void AddBlackPawnMove(const S_BOARD *pos, const int from, const int to,
                       S_MOVELIST *list) {
   ASSERT(SqOnBoard(from));
   ASSERT(SqOnBoard(to));
